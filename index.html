@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн-школа для подготовки к ЕГЭ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Онлайн-школа для подготовки к ЕГЭ</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#courses" class="nav-link">Курсы</a>
+                <a href="#teachers" class="nav-link">Преподаватели</a>
+                <a href="#schedule" class="nav-link">Расписание</a>
+                <div class="nav-auth" id="navAuth">
+                    <button class="btn-login" onclick="showLogin()">Вход</button>
+                    <button class="btn-register" onclick="showRegister()">Регистрация</button>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn-logout" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Подготовка к ЕГЭ 2024</h1>
+            <p>Эффективная онлайн-подготовка с лучшими преподавателями России</p>
+            <button class="btn-primary" onclick="scrollToSection('courses')">Выбрать курс</button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>500+</h3>
+                <p>Учеников подготовили</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>94%</h3>
+                <p>Сдают на 80+ баллов</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3>2000+</h3>
+                <p>Часов занятий</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>4.9</h3>
+                <p>Рейтинг школы</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Курсы -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2>Наши курсы</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Курсы будут загружены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Преподаватели -->
+    <section id="teachers" class="teachers-section">
+        <div class="container">
+            <h2>Наши преподаватели</h2>
+            <div class="teachers-grid" id="teachersGrid">
+                <!-- Преподаватели будут загружены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <h2>Расписание занятий</h2>
+            <div class="schedule-container" id="scheduleContainer">
+                <!-- Расписание будет загружено через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальные окна -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h3>Вход в систему</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Тип пользователя:</label>
+                    <select id="userType" required>
+                        <option value="student">Ученик</option>
+                        <option value="teacher">Преподаватель</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h3>Регистрация ученика</h3>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Фамилия:</label>
+                    <input type="text" id="regLastName" required>
+                </div>
+                <div class="form-group">
+                    <label>Имя:</label>
+                    <input type="text" id="regFirstName" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон:</label>
+                    <input type="tel" id="regTelephone" required>
+                </div>
+                <div class="form-group">
+                    <label>Класс:</label>
+                    <input type="number" id="regClass" min="10" max="11" required>
+                </div>
+                <div class="form-group">
+                    <label>Целевой балл:</label>
+                    <input type="number" id="regTargetScore" min="50" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" id="regLogin" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('courseModal')">&times;</span>
+            <h3 id="courseModalTitle">Запись на курс</h3>
+            <div id="courseModalContent">
+                <!-- Содержание будет заполнено через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Онлайн-школа для подготовки к ЕГЭ</h4>
+                    <p>Онлайн-школа подготовки к ЕГЭ с лучшими преподавателями</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@ege-school.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Предметы</h4>
+                    <p>Математика, Русский язык, Физика, Химия, Информатика, История, Обществознание, Литература, Биология</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Mock данные для демонстрации
+const mockData = {
+    courses: [
+        {
+            id: 1,
+            name: 'Математика профиль',
+            subject: 'Математика',
+            startDate: '2024-02-01',
+            endDate: '2024-06-15',
+            cost: 17900,
+            teacher: 'Дмитрий Смирнов',
+            description: 'Полный курс подготовки к ЕГЭ по математике профильного уровня'
+        },
+        {
+            id: 2,
+            name: 'Математика база',
+            subject: 'Математика',
+            startDate: '2024-02-01',
+            endDate: '2024-06-10',
+            cost: 14900,
+            teacher: 'Мария Иванова',
+            description: 'Подготовка к базовому уровню ЕГЭ по математике'
+        },
+        {
+            id: 3,
+            name: 'Русский язык ЕГЭ',
+            subject: 'Русский язык',
+            startDate: '2024-02-01',
+            endDate: '2024-06-10',
+            cost: 15900,
+            teacher: 'Анна Петрова',
+            description: 'Интенсивная подготовка к ЕГЭ по русскому языку'
+        },
+        {
+            id: 4,
+            name: 'Физика ЕГЭ',
+            subject: 'Физика',
+            startDate: '2024-02-01',
+            endDate: '2024-06-20',
+            cost: 16900,
+            teacher: 'Сергей Козлов',
+            description: 'Углубленный курс физики для успешной сдачи ЕГЭ'
+        },
+        {
+            id: 5,
+            name: 'Информатика ЕГЭ',
+            subject: 'Информатика',
+            startDate: '2024-02-01',
+            endDate: '2024-06-20',
+            cost: 16900,
+            teacher: 'Алексей Волков',
+            description: 'Современный курс подготовки к ЕГЭ по информатике'
+        },
+        {
+            id: 6,
+            name: 'История ЕГЭ',
+            subject: 'История',
+            startDate: '2024-02-01',
+            endDate: '2024-06-15',
+            cost: 15900,
+            teacher: 'Елена Соколова',
+            description: 'Полный курс истории России для подготовки к ЕГЭ'
+        },
+        {
+            id: 7,
+            name: 'Обществознание ЕГЭ',
+            subject: 'Обществознание',
+            startDate: '2024-02-01',
+            endDate: '2024-06-15',
+            cost: 15900,
+            teacher: 'Павел Никитин',
+            description: 'Комплексная подготовка к ЕГЭ по обществознанию'
+        },
+        {
+            id: 8,
+            name: 'Литература ЕГЭ',
+            subject: 'Литература',
+            startDate: '2024-02-01',
+            endDate: '2024-06-10',
+            cost: 14900,
+            teacher: 'Ольга Федорова',
+            description: 'Подготовка к ЕГЭ по литературе с разбором произведений'
+        },
+        {
+            id: 9,
+            name: 'Химия ЕГЭ',
+            subject: 'Химия',
+            startDate: '2024-02-01',
+            endDate: '2024-06-20',
+            cost: 16900,
+            teacher: 'Ирина Морозова',
+            description: 'Углубленный курс химии для подготовки к ЕГЭ'
+        },
+        {
+            id: 10,
+            name: 'Биология ЕГЭ',
+            subject: 'Биология',
+            startDate: '2024-02-01',
+            endDate: '2024-06-20',
+            cost: 16900,
+            teacher: 'Андрей Павлов',
+            description: 'Комплексная подготовка к ЕГЭ по биологии'
+        }
+    ],
+    teachers: [
+        {
+            id: 1,
+            name: 'Дмитрий Смирнов',
+            subject: 'Математика',
+            phone: '+79998887766',
+            experience: '10 лет',
+            bio: 'Эксперт ЕГЭ, автор методических пособий'
+        },
+        {
+            id: 2,
+            name: 'Мария Иванова',
+            subject: 'Математика',
+            phone: '+79997776655',
+            experience: '8 лет',
+            bio: 'Специалист по подготовке к базовой математике'
+        },
+        {
+            id: 3,
+            name: 'Анна Петрова',
+            subject: 'Русский язык',
+            phone: '+79995554433',
+            experience: '8 лет',
+            bio: 'Кандидат филологических наук'
+        },
+        {
+            id: 4,
+            name: 'Сергей Козлов',
+            subject: 'Физика',
+            phone: '+79994443322',
+            experience: '12 лет',
+            bio: 'Преподаватель МФТИ, член жюри олимпиад'
+        },
+        {
+            id: 5,
+            name: 'Алексей Волков',
+            subject: 'Информатика',
+            phone: '+79993332211',
+            experience: '9 лет',
+            bio: 'Разработчик, эксперт по программированию'
+        },
+        {
+            id: 6,
+            name: 'Елена Соколова',
+            subject: 'История',
+            phone: '+79992221100',
+            experience: '11 лет',
+            bio: 'Кандидат исторических наук'
+        },
+        {
+            id: 7,
+            name: 'Павел Никитин',
+            subject: 'Обществознание',
+            phone: '+79991110099',
+            experience: '7 лет',
+            bio: 'Эксперт в области социальных наук'
+        },
+        {
+            id: 8,
+            name: 'Ольга Федорова',
+            subject: 'Литература',
+            phone: '+79990009988',
+            experience: '10 лет',
+            bio: 'Филолог, литературный критик'
+        },
+        {
+            id: 9,
+            name: 'Ирина Морозова',
+            subject: 'Химия',
+            phone: '+79998889977',
+            experience: '13 лет',
+            bio: 'Кандидат химических наук'
+        },
+        {
+            id: 10,
+            name: 'Андрей Павлов',
+            subject: 'Биология',
+            phone: '+79997778866',
+            experience: '9 лет',
+            bio: 'Биолог-исследователь, преподаватель'
+        }
+    ],
+    schedule: [
+        {
+            id: 1,
+            course: 'Математика профиль',
+            date: '2024-02-05',
+            time: '14:00',
+            teacher: 'Дмитрий Смирнов'
+        },
+        {
+            id: 2,
+            course: 'Русский язык ЕГЭ',
+            date: '2024-02-05',
+            time: '15:30',
+            teacher: 'Анна Петрова'
+        },
+        {
+            id: 3,
+            course: 'Физика ЕГЭ',
+            date: '2024-02-06',
+            time: '16:00',
+            teacher: 'Сергей Козлов'
+        },
+        {
+            id: 4,
+            course: 'Информатика ЕГЭ',
+            date: '2024-02-06',
+            time: '17:30',
+            teacher: 'Алексей Волков'
+        },
+        {
+            id: 5,
+            course: 'История ЕГЭ',
+            date: '2024-02-07',
+            time: '14:00',
+            teacher: 'Елена Соколова'
+        }
+    ]
+};
+
+// Текущий пользователь
+let currentUser = null;
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    loadCourses();
+    loadTeachers();
+    loadSchedule();
+    setupEventListeners();
+    checkAuth();
+});
+
+// Загрузка курсов
+function loadCourses() {
+    const coursesGrid = document.getElementById('coursesGrid');
+    coursesGrid.innerHTML = '';
+
+    mockData.courses.forEach(course => {
+        const courseCard = document.createElement('div');
+        courseCard.className = 'course-card';
+        courseCard.innerHTML = `
+            <h3>${course.name}</h3>
+            <p><strong>Предмет:</strong> ${course.subject}</p>
+            <p><strong>Преподаватель:</strong> ${course.teacher}</p>
+            <div class="course-price">${course.cost.toLocaleString()} руб.</div>
+            <div class="course-dates">
+                С ${formatDate(course.startDate)} по ${formatDate(course.endDate)}
+            </div>
+            <p>${course.description}</p>
+            <button class="btn-primary" onclick="showCourseDetails(${course.id})">
+                Подробнее
+            </button>
+        `;
+        coursesGrid.appendChild(courseCard);
+    });
+}
+
+// Загрузка преподавателей
+function loadTeachers() {
+    const teachersGrid = document.getElementById('teachersGrid');
+    teachersGrid.innerHTML = '';
+
+    mockData.teachers.forEach(teacher => {
+        const teacherCard = document.createElement('div');
+        teacherCard.className = 'teacher-card';
+        teacherCard.innerHTML = `
+            <div class="teacher-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3>${teacher.name}</h3>
+            <p class="subject">${teacher.subject}</p>
+            <p class="experience">Опыт: ${teacher.experience}</p>
+            <p>${teacher.bio}</p>
+            <p><i class="fas fa-phone"></i> ${teacher.phone}</p>
+        `;
+        teachersGrid.appendChild(teacherCard);
+    });
+}
+
+// Загрузка расписания
+function loadSchedule() {
+    const scheduleContainer = document.getElementById('scheduleContainer');
+    scheduleContainer.innerHTML = '';
+
+    mockData.schedule.forEach(lesson => {
+        const scheduleItem = document.createElement('div');
+        scheduleItem.className = 'schedule-item';
+        scheduleItem.innerHTML = `
+            <div>
+                <h4>${lesson.course}</h4>
+                <p>${lesson.teacher}</p>
+            </div>
+            <div>
+                <strong>${formatDate(lesson.date)}</strong>
+                <p>${lesson.time}</p>
+            </div>
+        `;
+        scheduleContainer.appendChild(scheduleItem);
+    });
+}
+
+// Показать детали курса
+function showCourseDetails(courseId) {
+    const course = mockData.courses.find(c => c.id === courseId);
+    if (!course) return;
+
+    document.getElementById('courseModalTitle').textContent = course.name;
+    document.getElementById('courseModalContent').innerHTML = `
+        <div class="course-details">
+            <p><strong>Предмет:</strong> ${course.subject}</p>
+            <p><strong>Преподаватель:</strong> ${course.teacher}</p>
+            <p><strong>Стоимость:</strong> ${course.cost.toLocaleString()} руб.</p>
+            <p><strong>Период обучения:</strong> ${formatDate(course.startDate)} - ${formatDate(course.endDate)}</p>
+            <p><strong>Описание:</strong> ${course.description}</p>
+            ${currentUser ? `
+                <button class="btn-primary" onclick="enrollInCourse(${course.id})">
+                    Записаться на курс
+                </button>
+            ` : `
+                <p>Для записи на курс необходимо <a href="#" onclick="showLogin()">войти в систему</a></p>
+            `}
+        </div>
+    `;
+    showModal('courseModal');
+}
+
+// Запись на курс
+function enrollInCourse(courseId) {
+    if (!currentUser) {
+        showNotification('Для записи на курс необходимо войти в систему', 'error');
+        return;
+    }
+
+    // Здесь будет логика записи на курс
+    showNotification('Вы успешно записались на курс!');
+    closeModal('courseModal');
+}
+
+// Показать модальное окно входа
+function showLogin() {
+    showModal('loginModal');
+}
+
+// Показать модальное окно регистрации
+function showRegister() {
+    showModal('registerModal');
+}
+
+// Показать модальное окно
+function showModal(modalId) {
+    document.getElementById(modalId).style.display = 'block';
+}
+
+// Закрыть модальное окно
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+// Вход в систему
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const userType = document.getElementById('userType').value;
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+
+    // Mock аутентификация
+    if (username && password) {
+        currentUser = {
+            id: 1,
+            name: userType === 'student' ? 'Иван Иванов' : 'Дмитрий Смирнов',
+            type: userType
+        };
+        
+        updateUI();
+        closeModal('loginModal');
+        showNotification('Вход выполнен успешно!');
+    } else {
+        showNotification('Неверный логин или пароль', 'error');
+    }
+});
+
+// Регистрация
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        lastName: document.getElementById('regLastName').value,
+        firstName: document.getElementById('regFirstName').value,
+        telephone: document.getElementById('regTelephone').value,
+        class: document.getElementById('regClass').value,
+        targetScore: document.getElementById('regTargetScore').value,
+        login: document.getElementById('regLogin').value,
+        password: document.getElementById('regPassword').value
+    };
+
+    // Mock регистрация
+    currentUser = {
+        id: Date.now(),
+        name: `${formData.firstName} ${formData.lastName}`,
+        type: 'student'
+    };
+    
+    updateUI();
+    closeModal('registerModal');
+    showNotification('Регистрация выполнена успешно!');
+});
+
+// Выход из системы
+function logout() {
+    currentUser = null;
+    updateUI();
+    showNotification('Вы вышли из системы');
+}
+
+// Обновление интерфейса
+function updateUI() {
+    const navAuth = document.getElementById('navAuth');
+    const navUser = document.getElementById('navUser');
+    const userName = document.getElementById('userName');
+
+    if (currentUser) {
+        navAuth.style.display = 'none';
+        navUser.style.display = 'flex';
+        userName.textContent = currentUser.name;
+    } else {
+        navAuth.style.display = 'flex';
+        navUser.style.display = 'none';
+    }
+}
+
+// Проверка авторизации
+function checkAuth() {
+    // В реальном приложении здесь будет проверка токена/сессии
+    updateUI();
+}
+
+// Показать уведомление
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.className = `notification ${type}`;
+    notification.style.display = 'block';
+
+    setTimeout(() => {
+        notification.style.display = 'none';
+    }, 3000);
+}
+
+// Прокрутка к секции
+function scrollToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+// Форматирование даты
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('ru-RU');
+}
+
+// Настройка обработчиков событий
+function setupEventListeners() {
+    // Закрытие модальных окон при клике вне их
+    window.addEventListener('click', function(e) {
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    });
+
+    // Мобильное меню
+    document.getElementById('navToggle').addEventListener('click', function() {
+        document.getElementById('navMenu').classList.toggle('active');
+    });
+
+    // Плавная прокрутка для навигационных ссылок
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            scrollToSection(targetId);
+            
+            // Закрытие мобильного меню
+            document.getElementById('navMenu').classList.remove('active');
+        });
+    });
+}
+    </script>
+</body>
+</html>
